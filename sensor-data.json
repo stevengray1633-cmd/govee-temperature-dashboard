@@ -1,14 +1,13 @@
 {
-  "updated": "2026-12-01T20:48:53Z",
+  "updated": "2026-12-01T22:30:56Z",
   "sensors": [
     {
       "id": "1",
       "name": "Theo 1st Flr Data IO C",
       "model": "H5179",
-      "temperature": 22.7,
-      "humidity": 52.3,
+      "temperature": 24.0,
+      "humidity": 48.4,
       "history": [
-        22.3,
         22.4,
         22.4,
         22.9,
@@ -103,18 +102,18 @@
         22.9,
         22.9,
         22.3,
-        22.7
+        22.7,
+        24.0
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "2",
       "name": "Theo 1st Flr CCS Desks",
       "model": "H5179",
       "temperature": 23.4,
-      "humidity": 49.9,
+      "humidity": 49.7,
       "history": [
-        22.2,
         22.3,
         22.6,
         22.3,
@@ -209,18 +208,18 @@
         23.7,
         23.8,
         23.6,
+        23.4,
         23.4
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "3",
       "name": "Theo 1st Projection T3",
       "model": "H5179",
       "temperature": 22.9,
-      "humidity": 44.9,
+      "humidity": 47.4,
       "history": [
-        23.3,
         23.1,
         23.5,
         23.8,
@@ -315,18 +314,18 @@
         23.8,
         24.1,
         24.1,
+        22.9,
         22.9
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "4",
       "name": "Theo 1st Flr SER Comms",
       "model": "H5179",
       "temperature": 22.0,
-      "humidity": 48.2,
+      "humidity": 48.4,
       "history": [
-        22.1,
         21.4,
         22.1,
         21.5,
@@ -421,18 +420,18 @@
         22.1,
         22.1,
         22.4,
+        22.0,
         22.0
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "5",
       "name": "Theobalds Mastering",
       "model": "H5179",
-      "temperature": 23.5,
-      "humidity": 50.4,
+      "temperature": 23.4,
+      "humidity": 49.9,
       "history": [
-        22.5,
         22.7,
         23.0,
         23.0,
@@ -527,18 +526,18 @@
         23.6,
         23.6,
         23.7,
-        23.5
+        23.5,
+        23.4
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "6",
       "name": "Theo DFX Room Grd",
       "model": "H5179",
-      "temperature": 24.1,
-      "humidity": 46.3,
+      "temperature": 24.0,
+      "humidity": 46.6,
       "history": [
-        23.1,
         23.3,
         23.4,
         23.4,
@@ -633,16 +632,17 @@
         24.2,
         24.4,
         24.4,
-        24.1
+        24.1,
+        24.0
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "7",
       "name": "Theo Grd Theatre 2",
       "model": "H5179",
-      "temperature": null,
-      "humidity": null,
+      "temperature": 23.1,
+      "humidity": 49.1,
       "history": [
         23.6,
         23.4,
@@ -738,16 +738,17 @@
         22.8,
         22.9,
         22.7,
+        23.1,
         23.1
       ],
-      "updated": null
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "8",
       "name": "Theo Grd Project T1 En",
       "model": "H5179",
-      "temperature": null,
-      "humidity": null,
+      "temperature": 22.8,
+      "humidity": 46.9,
       "history": [
         22.7,
         23.2,
@@ -843,18 +844,18 @@
         22.8,
         22.8,
         22.8,
-        22.6
+        22.6,
+        22.8
       ],
-      "updated": null
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "9",
       "name": "Theo Stereography Grd",
       "model": "H5179",
-      "temperature": 23.7,
-      "humidity": 47.0,
+      "temperature": 23.8,
+      "humidity": 46.9,
       "history": [
-        22.9,
         23.0,
         22.9,
         23.1,
@@ -949,18 +950,18 @@
         23.7,
         23.8,
         24.0,
-        23.7
+        23.7,
+        23.8
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "10",
       "name": "Theo Grd Project T2 En",
       "model": "H5179",
-      "temperature": 25.0,
-      "humidity": 41.1,
+      "temperature": 24.7,
+      "humidity": 44.8,
       "history": [
-        23.8,
         24.5,
         24.5,
         24.5,
@@ -1055,21 +1056,21 @@
         24.1,
         23.7,
         23.8,
-        25.0
+        25.0,
+        24.7
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "11",
       "name": "Theo Grd MER Main Comm",
       "model": "H5179",
-      "temperature": 23.5,
-      "humidity": 43.1,
+      "temperature": 23.7,
+      "humidity": 44.0,
       "history": [
         23.6,
         23.6,
         23.6,
-        23.6,
         23.5,
         23.5,
         23.7,
@@ -1161,18 +1162,18 @@
         23.6,
         23.4,
         23.6,
-        23.5
+        23.5,
+        23.7
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "12",
       "name": "Theobalds MFR 2",
       "model": "H5179",
-      "temperature": 22.7,
-      "humidity": 44.9,
+      "temperature": 22.6,
+      "humidity": 45.0,
       "history": [
-        22.0,
         22.0,
         22.0,
         22.4,
@@ -1267,18 +1268,18 @@
         23.0,
         22.7,
         22.7,
-        22.7
+        22.7,
+        22.6
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "13",
       "name": "Theo 1st Flr Hot Desks",
       "model": "H5179",
       "temperature": 23.3,
-      "humidity": 50.3,
+      "humidity": 50.6,
       "history": [
-        22.2,
         22.4,
         22.2,
         22.2,
@@ -1373,18 +1374,18 @@
         23.3,
         23.4,
         23.5,
+        23.3,
         23.3
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "14",
       "name": "Theobalds Grd MFR 3",
       "model": "H5179",
-      "temperature": 26.1,
-      "humidity": 37.1,
+      "temperature": 26.0,
+      "humidity": 37.3,
       "history": [
-        25.9,
         25.9,
         26.0,
         26.0,
@@ -1479,18 +1480,18 @@
         26.0,
         25.9,
         25.9,
-        26.1
+        26.1,
+        26.0
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "15",
       "name": "Theo Theatre 1",
       "model": "H5179",
       "temperature": 20.1,
-      "humidity": 53.3,
+      "humidity": 53.9,
       "history": [
-        20.3,
         20.0,
         20.2,
         20.0,
@@ -1585,18 +1586,18 @@
         20.1,
         20.1,
         20.2,
+        20.1,
         20.1
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "16",
       "name": "Theobalds MFR 1",
       "model": "H5179",
-      "temperature": 24.5,
+      "temperature": 24.3,
       "humidity": 42.3,
       "history": [
-        25.9,
         25.6,
         25.2,
         25.3,
@@ -1691,18 +1692,18 @@
         24.5,
         24.6,
         24.6,
-        24.5
+        24.5,
+        24.3
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "17",
       "name": "Theo SER 1st Flr Temp",
       "model": "H5108",
-      "temperature": 21.3,
+      "temperature": 21.2,
       "humidity": null,
       "history": [
-        20.4,
         21.6,
         20.4,
         16.6,
@@ -1797,9 +1798,10 @@
         21.5,
         20.9,
         16.4,
-        21.3
+        21.3,
+        21.2
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "18",
@@ -1808,7 +1810,6 @@
       "temperature": 25.0,
       "humidity": null,
       "history": [
-        25.0,
         24.5,
         24.8,
         24.8,
@@ -1903,18 +1904,18 @@
         24.9,
         24.9,
         25.0,
+        25.0,
         25.0
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "19",
       "name": "Theo MER Grd Temp Sen",
       "model": "H5108",
-      "temperature": 21.1,
+      "temperature": 21.4,
       "humidity": null,
       "history": [
-        20.8,
         20.7,
         20.8,
         21.0,
@@ -2009,9 +2010,10 @@
         21.1,
         21.2,
         21.2,
-        21.1
+        21.1,
+        21.4
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     },
     {
       "id": "20",
@@ -2020,7 +2022,6 @@
       "temperature": 21.8,
       "humidity": null,
       "history": [
-        20.0,
         20.3,
         21.0,
         20.3,
@@ -2115,9 +2116,10 @@
         21.5,
         21.8,
         21.8,
+        21.8,
         21.8
       ],
-      "updated": "2026-12-01T20:48:53Z"
+      "updated": "2026-12-01T22:30:56Z"
     }
   ]
 }
