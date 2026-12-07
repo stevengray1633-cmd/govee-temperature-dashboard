@@ -50,7 +50,10 @@ const valid=t!==null&&Number.isFinite(t);if(valid){active++;total+=t;if(t>=27)al
 const state=!valid?"offline":t>=27?"hot":t>=24?"warm":"normal";
 const label=!valid?"NO READING":t>=27?"HIGH TEMPERATURE":t>=24?"WARM":"NORMAL";
 return `<article class="card"><h2>${safe(s?.name||defaultName)}</h2><div class="temp">${valid?t.toFixed(1)+"°C":"—"}</div><div class="humidity">Humidity: ${h!==null&&Number.isFinite(h)?h.toFixed(0)+"%":"—"}</div><div class="status ${state}">${label}</div><div style="height:10px"></div>${spark(Array.isArray(s?.history)?s.history:[])}<small>${safe(s?.updated?"Updated "+new Date(s.updated).toLocaleString("en-GB"):"Trend / waiting for history")}</small></article>`});
-document.getElementById("grid-h5179").innerHTML=cards.slice(0,16).join("");
+// Keep the four Theo 1st Flr sensors in the last row without changing their data slots.
+const firstFloorSlots = [1,2,4,13];
+const wifiSlots = [...Array.from({length:16}, (_, i) => i+1).filter(id => !firstFloorSlots.includes(id)), ...firstFloorSlots];
+document.getElementById("grid-h5179").innerHTML=wifiSlots.map(id=>cards[id-1]).join("");
 // Keep the two Deluxe House POP sensors together, including on two-column displays.
 document.getElementById("grid-h5108").innerHTML=[17,19,18,20].map(id=>cards[id-1]).join("");
 document.getElementById("active").textContent=`${active} / 20`;
