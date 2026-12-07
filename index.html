@@ -25,7 +25,7 @@ small{display:block;color:#8493aa;margin-top:9px}footer{margin-top:20px;color:#a
 <section class="summary"><div>Reporting sensors<strong id="active">0 / 20</strong></div><div>Average temperature<strong id="average">—</strong></div><div>High temperature alerts<strong id="alerts">0</strong></div></section>
 <h2 class="section-heading">H5179 Sensors <span>16 positions</span></h2>
 <main class="grid" id="grid-h5179"></main>
-<h2 class="section-heading">H5108 Sensors <span>4 positions</span></h2>
+<h2 class="section-heading">Critical Main Comms Rooms Temperatures <span>4 positions</span></h2>
 <section class="grid" id="grid-h5108"></section>
 <footer><span id="updated">Awaiting live data</span> · Thresholds: warm ≥ 24°C, high ≥ 27°C (editable). Values update when GitHub Actions publishes new data.</footer>
 <script>
@@ -51,7 +51,8 @@ const state=!valid?"offline":t>=27?"hot":t>=24?"warm":"normal";
 const label=!valid?"NO READING":t>=27?"HIGH TEMPERATURE":t>=24?"WARM":"NORMAL";
 return `<article class="card"><h2>${safe(s?.name||defaultName)}</h2><div class="temp">${valid?t.toFixed(1)+"°C":"—"}</div><div class="humidity">Humidity: ${h!==null&&Number.isFinite(h)?h.toFixed(0)+"%":"—"}</div><div class="status ${state}">${label}</div><div style="height:10px"></div>${spark(Array.isArray(s?.history)?s.history:[])}<small>${safe(s?.updated?"Updated "+new Date(s.updated).toLocaleString("en-GB"):"Trend / waiting for history")}</small></article>`});
 document.getElementById("grid-h5179").innerHTML=cards.slice(0,16).join("");
-document.getElementById("grid-h5108").innerHTML=cards.slice(16,20).join("");
+// Keep the two Deluxe House POP sensors together, including on two-column displays.
+document.getElementById("grid-h5108").innerHTML=[17,19,18,20].map(id=>cards[id-1]).join("");
 document.getElementById("active").textContent=`${active} / 20`;
 document.getElementById("average").textContent=active?(total/active).toFixed(1)+"°C":"—";
 document.getElementById("alerts").textContent=alerts;
