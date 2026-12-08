@@ -15,14 +15,15 @@ h1{font-size:clamp(24px,3vw,38px);margin:0}h1 span{color:#fa5353}p{color:#a5b2c6
 .temp{font-size:clamp(25px,3.1vw,43px);font-weight:bold;letter-spacing:-1px}
 .humidity{color:#7ac8ff;margin:6px 0 12px}.status{font-size:12px;font-weight:bold;letter-spacing:.06em}
 .normal{color:#50e0a4}.warm{color:#ffc15b}.hot{color:#ff7373}.offline{color:#9ba7b9}
+.delayed{color:#ffd28a}.badge.delayed{background:#352714;box-shadow:inset 0 0 0 1px #936b34}
 svg{width:100%;height:76px;background:#111827;border-radius:8px;display:block}
 small{display:block;color:#8493aa;margin-top:9px}footer{margin-top:20px;color:#a5b2c6;font-size:13px}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){body{padding:10px}.grid{gap:8px}.card{padding:10px}.summary{gap:7px}.summary>div{padding:10px}}
 </style></head><body>
-<header><div><h1><span>DELUXE</span> · Environment Monitor</h1><p>Temperature & humidity | 20 sensor positions</p></div><div class="badge" id="connection">Awaiting live sensor data</div></header>
-<section class="summary"><div>Reporting sensors<strong id="active">0 / 20</strong></div><div>Average temperature<strong id="average">—</strong></div><div>High temperature alerts<strong id="alerts">0</strong></div></section>
+<header><div><h1><span>DELUXE</span> · Environment Monitor</h1><p>Temperature & humidity | 20 sensor positions</p></div><div class="badge" id="connection" role="status">Awaiting live sensor data</div></header>
+<section class="summary"><div>Reporting sensors<strong id="active">0 / 20</strong></div><div>Average temperature<strong id="average">—</strong></div><div>High temperature alerts<strong id="alerts">—</strong></div></section>
 <h2 class="section-heading critical-heading">Critical Main Comms Theobalds &amp; Deluxe House Temp Sensors <span>4 positions</span></h2>
 <section class="grid" id="grid-h5108"></section>
 <h2 class="section-heading">Theobalds Road Wifi Temp Sensors <span>16 positions</span></h2>
@@ -34,6 +35,9 @@ small{display:block;color:#8493aa;margin-top:9px}footer{margin-top:20px;color:#a
 // The endpoint should return: {"sensors":[{"id":"1","name":"Reception","temperature":21.4,"humidity":45,"history":[20.8,21.1,21.4],"updated":"2026-11-04T17:00:00Z"}]}
 const DATA_ENDPOINT = "sensor-data.json";
 const REFRESH_MS = 5 * 60 * 1000;
+const DELAY_MS = 30 * 60 * 1000;
+const londonTime = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/London",dateStyle:"short",timeStyle:"short"});
+let latest = null, fetchFailed = false;
 const NAMES = ["Reception","First Floor East","First Floor West","Second Floor","Meeting Room 1","Meeting Room 2","Office Area","Kitchen","Server Room","Corridor","Sensor 11","Sensor 12","Sensor 13","Sensor 14","Sensor 15","Sensor 16"];
 const ALL_NAMES = [...NAMES,"H5108 Sensor 1","H5108 Sensor 2","H5108 Sensor 3","H5108 Sensor 4"];
 
@@ -41,15 +45,32 @@ function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 function spark(values){const nums=values.map(Number).filter(Number.isFinite);if(nums.length<2)return '<svg aria-label="No history available"></svg>';
 const min=Math.min(...nums)-.5,max=Math.max(...nums)+.5;const points=nums.map((n,i)=>`${(i/(nums.length-1)*100).toFixed(1)},${(65-(n-min)/(max-min)*54).toFixed(1)}`).join(" ");
 return `<svg viewBox="0 0 100 76" preserveAspectRatio="none" aria-label="Temperature trend"><polyline points="${points}" fill="none" stroke="#77b9ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-function render(data,live){
-const byId=new Map((data||[]).map((s,i)=>[String(s.id??i+1),s]));
+function readingTime(value,now){
+  const time=typeof value==="string"&&value?Date.parse(value):NaN;
+  return Number.isFinite(time)&&time<=now?time:null;
+}
+function ageLabel(ms){
+  const minutes=Math.floor(ms/60000);
+  if(minutes<1)return "just now";
+  if(minutes<60)return minutes+" min ago";
+  if(minutes<1440)return Math.floor(minutes/60)+" h "+minutes%60+" min ago";
+  return Math.floor(minutes/1440)+" d "+Math.floor(minutes%1440/60)+" h ago";
+}
+function render(){
+const now=Date.now(), feedTime=readingTime(latest?.updated,now);
+const feedDelayed=feedTime!==null&&now-feedTime>=DELAY_MS;
+const byId=new Map((latest?.sensors||[]).map((s,i)=>[String(s.id??i+1),s]));
 let active=0,total=0,alerts=0;
 const cards=ALL_NAMES.map((defaultName,i)=>{
 const s=byId.get(String(i+1));const t=s?.temperature==null?null:Number(s.temperature),h=s?.humidity==null?null:Number(s.humidity);
-const valid=t!==null&&Number.isFinite(t);if(valid){active++;total+=t;if(t>=27)alerts++}
-const state=!valid?"offline":t>=27?"hot":t>=24?"warm":"normal";
-const label=!valid?"NO READING":t>=27?"HIGH TEMPERATURE":t>=24?"WARM":"NORMAL";
-return `<article class="card"><h2>${safe(s?.name||defaultName)}</h2><div class="temp">${valid?t.toFixed(1)+"°C":"—"}</div><div class="humidity">Humidity: ${h!==null&&Number.isFinite(h)?h.toFixed(0)+"%":"—"}</div><div class="status ${state}">${label}</div><div style="height:10px"></div>${spark(Array.isArray(s?.history)?s.history:[])}<small>${safe(s?.updated?"Updated "+new Date(s.updated).toLocaleString("en-GB"):"Trend / waiting for history")}</small></article>`});
+const valid=t!==null&&Number.isFinite(t);
+const sensorTime=readingTime(s?.updated,now);
+const delayed=feedDelayed||(sensorTime!==null&&now-sensorTime>=DELAY_MS);
+const unverified=feedTime===null||sensorTime===null;
+if(valid&&!delayed&&!unverified){active++;total+=t;if(t>=27)alerts++}
+const state=!valid?"offline":delayed||unverified?"delayed":t>=27?"hot":t>=24?"warm":"normal";
+const label=!valid?"NO READING":delayed?"DATA DELAYED":unverified?"UPDATE TIME UNKNOWN":t>=27?"HIGH TEMPERATURE":t>=24?"WARM":"NORMAL";
+return `<article class="card"><h2>${safe(s?.name||defaultName)}</h2><div class="temp">${valid?t.toFixed(1)+"°C":"—"}</div><div class="humidity">Humidity: ${h!==null&&Number.isFinite(h)?h.toFixed(0)+"%":"—"}</div><div class="status ${state}">${label}</div><div style="height:10px"></div>${spark(Array.isArray(s?.history)?s.history:[])}<small>${safe(sensorTime!==null?"Updated "+londonTime.format(sensorTime)+" · "+ageLabel(now-sensorTime):valid?"Reading age unknown":"Trend / waiting for history")}</small></article>`});
 // Keep the four Theo 1st Flr sensors in the last row without changing their data slots.
 const firstFloorSlots = [1,2,4,13];
 const projectionSlot = 3;
@@ -59,13 +80,32 @@ document.getElementById("grid-h5179").innerHTML=wifiSlots.map(id=>cards[id-1]).j
 document.getElementById("grid-h5108").innerHTML=[17,19,18,20].map(id=>cards[id-1]).join("");
 document.getElementById("active").textContent=`${active} / 20`;
 document.getElementById("average").textContent=active?(total/active).toFixed(1)+"°C":"—";
-document.getElementById("alerts").textContent=alerts;
-document.getElementById("connection").textContent=live?"Connected to data endpoint":"Awaiting live sensor data";
-document.getElementById("updated").textContent=live?"Page checked: "+new Date().toLocaleString("en-GB"):"Awaiting first successful sensor update";
+document.getElementById("alerts").textContent=active?alerts:"—";
+const connection=document.getElementById("connection");
+connection.textContent=feedDelayed?"Data delayed · "+ageLabel(now-feedTime):
+  fetchFailed?"Unable to refresh data":
+  !latest?"Awaiting live sensor data":
+  feedTime===null?"Data update time unknown":"Connected to data endpoint";
+connection.classList.toggle("delayed",feedDelayed||fetchFailed||Boolean(latest&&feedTime===null));
+document.getElementById("updated").textContent=feedTime!==null?
+  "Last data received: "+londonTime.format(feedTime)+" UK · "+ageLabel(now-feedTime):
+  latest?"Last data received: time unknown":"Awaiting first successful sensor update";
 }
-async function refresh(){if(!DATA_ENDPOINT){render([],false);return}
-try{const r=await fetch(DATA_ENDPOINT,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
-const json=await r.json();if(!Array.isArray(json.sensors))throw Error("Invalid response");
-render(json.sensors,true)}catch(err){render([],false);document.getElementById("connection").textContent="Waiting for live data · "+err.message;}}
-refresh();setInterval(refresh,REFRESH_MS);
+async function refresh(){
+  try{
+    const response=await fetch(DATA_ENDPOINT,{cache:"no-store"});
+    if(!response.ok)throw Error("Fetch failed");
+    const data=await response.json();
+    if(!Array.isArray(data?.sensors))throw Error("Invalid response");
+    latest=data;
+    fetchFailed=false;
+  }catch{
+    fetchFailed=true;
+  }
+  render();
+}
+render();
+refresh();
+setInterval(refresh,REFRESH_MS);
+setInterval(render,60000);
 </script></body></html>
